@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>강아지 vs 고양이 분류기</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐶 강아지 혹은 고양이? 🐱</h1>
+            <p>인공지능 Xception 모델이 사진 속 동물을 판별해드립니다.</p>
+        </header>
+
+        <main>
+            <div class="upload-container" id="drop-zone">
+                <div class="upload-content">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <p class="upload-text">이미지를 여기로 드래그하거나<br><span>클릭하여 업로드하세요</span</p>
+                </div>
+                <input type="file" id="file-input" accept="image/jpeg, image/png, image/jpg" hidden>
+            </div>
+
+            <div class="preview-container hidden" id="preview-container">
+                <img id="image-preview" src="" alt="업로드 이미지 썸네일">
+                <button type="button" class="btn btn-secondary" id="reset-btn">다른 이미지 선택</button>
+            </div>
+
+            <div class="action-container">
+                <button type="button" class="btn btn-primary" id="predict-btn" disabled>분석하기</button>
+            </div>
+
+            <div class="loading hidden" id="loading">
+                <div class="spinner"></div>
+                <p>인공지능이 이미지를 분석 중입니다...</p>
+            </div>
+
+            <div class="result-container hidden" id="result-container">
+                <h2 class="result-title">분석 결과</h2>
+                <div class="result-card">
+                    <div class="result-label" id="result-text">분석 중...</div>
+                    <div class="confidence-bar-container">
+                        <div class="confidence-bar" id="confidence-bar"></div>
+                    </div>
+                    <div class="confidence-text" id="confidence-text">확률: 0%</div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 AI 동물 분류 웹 서비스. Powered by TensorFlow & Flask.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
